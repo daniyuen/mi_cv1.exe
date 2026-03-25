@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Daniel Yuen Velazquez - Ingeniería en Pesquerías</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f6f8fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8c 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-left: 4px solid #1e3a5f;
+        }
+
+        section h2 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            color: #1e3a5f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 1.5em;
+            width: 32px;
+            height: 32px;
+            background: #e8f0f7;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3a5f;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #2d5a8c;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .highlights {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .highlights li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .highlights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2d5a8c;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-card {
+            background: #f6f8fa;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e1e4e8;
+        }
+
+        .skill-card h4 {
+            color: #2d5a8c;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #ddf4ff;
+            color: #0366d6;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .education-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .education-item h3 {
+            color: #2d5a8c;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .education-item .institution {
+            color: #0366d6;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .education-item .details {
+            color: #999;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .interests-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .interest-card {
+            background: linear-gradient(135deg, #e8f0f7 0%, #f0f7ff 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #c8dce8;
+            text-align: center;
+        }
+
+        .interest-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 12px;
+        }
+
+        .interest-card h3 {
+            color: #2d5a8c;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .interest-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 0.95em;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 25px;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Carlos Daniel Yuen Velazquez</h1>
+        <p>Estudiante de Ingeniería en Pesquerías</p>
+        <div class="header-badges">
+            <span class="badge">🎓 UABCS</span>
+            <span class="badge">🐟 Acuicultura</span>
+            <span class="badge">⛵ Pesca Sustentable</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sección Acerca de -->
+        <section>
+            <h2>
+                <div class="section-icon">👋</div>
+                Acerca de mí
+            </h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Bienvenido a mi portafolio</h3>
+                    <p>
+                        Soy un estudiante apasionado de la carrera de Ingeniería en Pesquerías en la prestigiosa Universidad Autónoma de Baja California Sur (UABCS). Mi interés se centra en desarrollar soluciones innovadoras para la acuicultura y la pesca sustentable.
+                    </p>
+                    <ul class="highlights">
+                        <li>Dedicado a las ciencias del mar y recursos pesqueros</li>
+                        <li>Interesado en prácticas sustentables</li>
+                        <li>Comprometido con la innovación</li>
+                        <li>Ubicado en Baja California Sur, México</li>
+                    </ul>
+                </div>
+                <div>
+                    <div style="background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8c 100%); border-radius: 8px; height: 300px; display: flex; align-items: center; justify-content: center; color: white; font-size: 5em;">
+                        🌊
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Educación -->
+        <section>
+            <h2>
+                <div class="section-icon">🎓</div>
+                Educación
+            </h2>
+            <div class="education-item">
+                <h3>Ingeniería en Pesquerías</h3>
+                <div class="institution">Universidad Autónoma de Baja California Sur (UABCS)</div>
+                <div class="details">Estudiante activo | Baja California Sur, México</div>
+                <p style="color: #666;">
+                    Formación integral en biología marina, tecnologías pesqueras, acuicultura, gestión de recursos marinos y prácticas sustentables. Desarrollando competencias en investigación, análisis de datos y soluciones innovadoras para la industria pesquera.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección Intereses y Especialidades -->
+        <section>
+            <h2>
+                <div class="section-icon">⚡</div>
+                Áreas de interés
+            </h2>
+            <div class="interests-container">
+                <div class="interest-card">
+                    <div class="icon">🐟</div>
+                    <h3>Acuicultura</h3>
+                    <p>Sistemas y técnicas de cultivo de organismos acuáticos</p>
+                </div>
+                <div class="interest-card">
+                    <div class="icon">🌊</div>
+                    <h3>Pesca Sustentable</h3>
+                    <p>Prácticas responsables y conservación de recursos</p>
+                </div>
+                <div class="interest-card">
+                    <div class="icon">🔬</div>
+                    <h3>Investigación Marina</h3>
+                    <p>Estudio y análisis de ecosistemas acuáticos</p>
+                </div>
+                <div class="interest-card">
+                    <div class="icon">♻️</div>
+                    <h3>Sostenibilidad</h3>
+                    <p>Desarrollo de soluciones ambientalmente responsables</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Habilidades -->
+        <section>
+            <h2>
+                <div class="section-icon">💡</div>
+                Competencias
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Conocimientos Técnicos</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Biología Marina</span>
+                        <span class="tag">Acuacultura</span>
+                        <span class="tag">Análisis de Datos</span>
+                        <span class="tag">Metodología Científica</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>Habilidades Profesionales</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Trabajo en equipo</span>
+                        <span class="tag">Comunicación</span>
+                        <span class="tag">Resolución de problemas</span>
+                        <span class="tag">Pensamiento crítico</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>Idiomas</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Español</span>
+                        <span class="tag">Inglés</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section>
+            <h2>
+                <div class="section-icon">📬</div>
+                Conecta conmigo
+            </h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                ¿Interesado en colaborar o tienes alguna pregunta? Me encantaría escucharte. Puedes contactarme a través de los siguientes medios:
+            </p>
+            <div class="skill-tags" style="justify-content: center;">
+                <span class="tag">📧 Correo electrónico</span>
+                <span class="tag">💼 LinkedIn</span>
+                <span class="tag">🐙 GitHub</span>
+                <span class="tag">🤝 Redes profesionales</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Carlos Daniel Yuen Velazquez. Todos los derechos reservados.</p>
+        <p>Estudiante de Ingeniería en Pesquerías | UABCS | Baja California Sur, México</p>
+        <div class="social-links">
+            <a href="#" title="LinkedIn">LinkedIn</a>
+            <a href="#" title="Email">Contacto</a>
+            <a href="#" title="GitHub">GitHub</a>
+        </div>
+    </footer>
+</body>
+</html>
